@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dottie's Learning Worlds</title>
+<meta name="description" content="Calm, ad-free learning games for curious children: maths, science, chess, coding, reading, languages, history and more, with a family dashboard for parents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='52' r='40' fill='%23ff7a6b'/%3E%3Ccircle cx='37' cy='46' r='7' fill='%23fff'/%3E%3Ccircle cx='63' cy='46' r='7' fill='%23fff'/%3E%3Ccircle cx='38' cy='47' r='3.6' fill='%231d2a4a'/%3E%3Ccircle cx='64' cy='47' r='3.6' fill='%231d2a4a'/%3E%3Cpath d='M38 64q12 10 24 0' stroke='%231d2a4a' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#9ed7ff;--sky2:#c9eaff;--paper:#f3faff;--ink:#1d2a4a;--mute:#4f5d80;--sun:#ffc531;--coral:#ff7a6b;--grass:#5cbf6a;--blue:#3d7be0;--night:#1b1846;--line:#b9dcf5;--ok:#2e9d62;--bad:#d6534a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit;min-height:44px}
+a{color:var(--blue)}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sun);border-radius:16px;padding:10px 22px;font-family:Fredoka;font-weight:600;font-size:20px;box-shadow:0 4px 0 #d29b00;text-decoration:none;color:var(--ink)}
+.go.alt{background:#fff;box-shadow:0 4px 0 #9cc9ea}
+.go.danger{background:#ffe1dd;box-shadow:0 4px 0 #e8a59d}
+.go[disabled]{opacity:.6;cursor:wait}
+.small{font-size:15px;color:var(--mute)}
+.card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 6px 0 #cfe6f7}
+input[type=email],input[type=password],input[type=text],select{width:100%;border:3px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px;background:#fff;color:var(--ink)}
+label{display:grid;gap:6px;font-weight:700;margin:12px 0}
+.msg{border-radius:14px;padding:10px 14px;margin:10px 0}
+.msg.err{background:#ffe9e6;color:#8a2a22}.msg.ok{background:#e1f6ea;color:#1b5e3b}.msg.info{background:var(--sky2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="js/config.js"></script>
+<script src="js/family.js"></script>
+<script src="js/worlds.js"></script>
+</head>
+<body>
+<style>
+header.top{background:var(--sky)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fredoka;font-weight:600;font-size:23px;text-decoration:none;color:var(--ink)}
+.brand svg{width:44px;height:44px}
+.topnav{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:20px;padding-bottom:30px}
+.hero h1{font-size:clamp(36px,5.2vw,56px)}
+.hero h1 span{color:#c2410c}
+.hero p.lead{font-size:20px;max-width:46ch}
+.heroart{width:100%;height:auto;display:block}
+.ground{height:26px;background:var(--grass)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="./" aria-label="Dottie's Learning Worlds home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="40" fill="#ff7a6b"/><circle cx="37" cy="46" r="7" fill="#fff"/><circle cx="63" cy="46" r="7" fill="#fff"/><circle cx="38" cy="47" r="3.6" fill="#1d2a4a"/><circle cx="64" cy="47" r="3.6" fill="#1d2a4a"/><path d="M38 64q12 10 24 0" stroke="#1d2a4a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span id="siteName">Dottie's Learning Worlds</span></a><nav class="topnav" id="topnav"></nav></div></header>
+
+<main id="app" aria-live="polite"><div class="wrap" style="padding:40px 18px"><p>Loading…</p></div></main>
+
+<style>
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:18px 0 30px}
+.player{background:#fff;border-radius:28px;padding:20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 7px 0 #9cc9ea;transition:transform .2s;text-align:center}
+.player:hover{transform:translateY(-4px)}
+.avatar{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka;font-weight:700;font-size:54px;color:#fff}
+.player b{font-family:Fredoka;font-size:28px}
+.player .game{font-size:15px;background:var(--sky2);border-radius:99px;padding:3px 12px}
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding:30px 0 50px}
+@media(max-width:820px){.auth{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;margin-bottom:6px}
+.tabs button{padding:8px 18px;border-radius:99px;background:var(--sky2);font-family:Fredoka;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.feat div{background:var(--sky2);border-radius:16px;padding:12px;font-size:16px}
+.feat b{display:block;font-family:Fredoka;font-size:19px}
+.dash{padding:24px 0 60px}
+.kid{margin:22px 0;padding:22px}
+.kidhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.kidhead .avatar{width:64px;height:64px;font-size:30px}
+.kidhead h2{font-size:30px;margin-right:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.tiles div{background:var(--sky2);border-radius:16px;padding:10px 14px}
+.tiles b{display:block;font-family:Fredoka;font-size:30px}
+.tiles span{font-size:14px;color:var(--mute)}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;height:140px;align-items:end;margin:6px 0}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.col i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-height:112px;min-height:3px;background:var(--sky2);border:1px solid var(--line);border-radius:6px 6px 2px 2px;overflow:hidden}
+.col u{display:block;background:var(--ok);width:100%}
+.col span{font-size:12px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{font-family:Fredoka;font-weight:600}
+.bar{height:10px;background:var(--sky2);border-radius:9px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--grass)}
+details summary{cursor:pointer;font-family:Fredoka;font-weight:600;font-size:19px;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+dialog{border:0;border-radius:24px;padding:24px;max-width:460px;width:calc(100% - 24px);color:var(--ink)}
+dialog::backdrop{background:#0006}
+.pin{font-size:30px;letter-spacing:12px;text-align:center;max-width:200px}
+</style>
+<dialog id="gate"><h2 style="font-size:28px">Grown-ups only</h2><p id="gmsg"></p><div id="gform"></div><p class="small" id="gerr" role="alert"></p><div class="row"><button class="go alt" id="gclose">Close</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app'),nav=$('#topnav');
+const CFG=window.DOTTIE_CONFIG||{};if(CFG.siteName){$('#siteName').textContent=CFG.siteName;document.title=CFG.siteName}
+const WD=window.DOTTIE_WORLDS||{little:{},discovery:{}};
+const GAMES={little:{name:"Dottie's Little Universe",age:'ages 4 to 6',path:'little/'},discovery:{name:"Dottie's Discovery Station",age:'ages 6 to 9',path:'discovery/'}};
+const COLORS=['#ff7a6b','#3d7be0','#2e9d62','#c084fc','#f59e0b','#ec4899','#0ea5a4','#8b5cf6'];
+const TIER={1:['Beginner'],2:['Beginner','Expert'],3:['Beginner','Advanced','Expert'],4:['Beginner','Skilled','Advanced','Expert'],5:['Beginner','Explorer','Skilled','Advanced','Expert'],6:['Beginner','Explorer','Skilled','Advanced','Expert','Master']};
+const DOTTIE='<svg class="heroart" viewBox="0 0 460 300" aria-hidden="true"><circle cx="390" cy="60" r="40" fill="#ffd54a"/><ellipse cx="120" cy="60" rx="60" ry="20" fill="#fff"/><ellipse cx="150" cy="48" rx="36" ry="20" fill="#fff"/><path d="M0 250Q130 215 260 245T460 238V300H0z" fill="#5cbf6a"/><g transform="translate(230 170)"><circle r="62" fill="#ff7a6b"/><circle cx="-20" cy="-12" r="12" fill="#fff"/><circle cx="20" cy="-12" r="12" fill="#fff"/><circle cx="-18" cy="-10" r="6" fill="#1d2a4a"/><circle cx="22" cy="-10" r="6" fill="#1d2a4a"/><path d="M-20 18q20 18 40 0" stroke="#1d2a4a" stroke-width="6" fill="none" stroke-linecap="round"/></g><g font-family="Fredoka" font-weight="700" font-size="30"><text x="60" y="190" fill="#3d7be0">1, 1, 2, 3, 5</text><text x="330" y="160" fill="#c2410c">H₂O</text><text x="350" y="230" fill="#1d2a4a">♞</text><text x="40" y="130" fill="#2e9d62">¡Hola!</text></g></svg>';
+const msg=(t,k='info')=>`<div class="msg ${k}" role="${k==='err'?'alert':'status'}">${t}</div>`;
+const fdate=t=>{if(!t)return'never';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?'today':d===1?'yesterday':d<7?`${d} days ago`:new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+let SESSION=null,KIDS=[],PIN='',UNLOCKED=false;
+
+function gameCards(q){return Object.entries(GAMES).map(([k,g])=>`<a class="player" href="${g.path}${q||''}"><div class="avatar" style="background:${k==='little'?'#ff7a6b':'#3d7be0'}">${k==='little'?'5':'7'}</div><b>${g.name}</b><span class="game">${g.age}</span></a>`).join('')}
+function setNav(html){nav.innerHTML=html||''}
+
+/* ---------- not configured ---------- */
+function viewSetup(detail){setNav('');app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>Welcome to <span>Dottie's Learning Worlds</span></h1><p class="lead">The games are ready to play. Family accounts and the parent dashboard turn on once this site's Cloudflare D1 database is connected (the README explains each step).</p>${msg((detail?esc(detail)+' ':'')+'Until then, progress is saved on each device only.')}</div>${DOTTIE}</div></section><div class="ground"></div><div class="wrap"><h2 style="margin-top:26px">Play now</h2><div class="players">${gameCards('')}</div></div>`}
+
+/* ---------- signed out ---------- */
+function viewAuth(mode='in',note=''){setNav('');app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>Learning worlds for <span>curious kids</span></h1><p class="lead">Calm, ad-free games with Dottie: maths, science, chess, coding, reading, handwriting, money, AI, French, Spanish, Yorùbá, history, the Bible and more. Every child plays at their own pace, from beginner to expert.</p><div class="feat"><div><b>43 worlds</b>Two games, tuned for ages 4 to 6 and 6 to 9</div><div><b>Thousands of questions</b>Over 100 per level</div><div><b>Parent dashboard</b>See progress from any device</div></div></div>${DOTTIE}</div></section><div class="ground"></div>
+  <div class="wrap auth"><div class="card"><div class="tabs" role="tablist"><button id="tIn" aria-pressed="${mode==='in'}">Sign in</button><button id="tUp" aria-pressed="${mode==='up'}">Create family account</button></div><div id="note">${note}</div><form id="authf" novalidate>
+  <label>Parent's email<input type="email" id="em" autocomplete="email" required></label>
+  <label>Password<input type="password" id="pw" autocomplete="${mode==='up'?'new-password':'current-password'}" required minlength="8"></label>
+  ${mode==='up'?'<label>Repeat password<input type="password" id="pw2" autocomplete="new-password" required minlength="8"></label><p class="small">Use at least 8 characters. Only grown-ups should create accounts.</p>':''}
+  <div class="row"><button class="go" type="submit" id="asub">${mode==='up'?'Create account':'Sign in'}</button>${mode==='in'?'<button class="go alt" type="button" id="forgot">Forgot password?</button>':''}</div></form></div>
+  <div class="card"><h2 style="font-size:26px">Just want to try?</h2><p>You can play without an account. Progress will stay on this device only.</p><div class="players" style="margin:12px 0 0">${gameCards('')}</div></div></div>`;
+  $('#tIn').onclick=()=>viewAuth('in');$('#tUp').onclick=()=>viewAuth('up');
+  const f=$('#forgot');if(f)f.onclick=()=>viewRecovery($('#em').value.trim());
+  $('#authf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;const b=$('#asub');
+    if(!/^\S+@\S+\.\S+$/.test(em)){$('#note').innerHTML=msg('Please enter a valid email address.','err');return}
+    if(pw.length<8){$('#note').innerHTML=msg('Passwords need at least 8 characters.','err');return}
+    if(mode==='up'&&pw!==$('#pw2').value){$('#note').innerHTML=msg('The two passwords don\'t match.','err');return}
+    b.disabled=true;try{const r=mode==='up'?await Family.signUp(em,pw):await Family.signIn(em,pw);if(r.error)throw r.error;
+      if(mode==='up'&&r.data.recoveryCode){viewCode(r.data.recoveryCode,'Your family account is ready!');return}
+      await boot()}catch(err){$('#note').innerHTML=msg(esc(err.message||'Something went wrong. Please try again.'),'err');b.disabled=false}}}
+
+/* ---------- password recovery ---------- */
+function viewRecovery(email=''){setNav(`<button class="go alt" id="back">Back to sign in</button>`);$('#back').onclick=()=>viewAuth('in');app.innerHTML=`<div class="wrap" style="max-width:560px;padding:40px 18px"><div class="card"><h2>Choose a new password</h2><p>Use the recovery code you saved when you created your family account. It looks like <b>ABCD-EFGH-JKLM-NPQR</b>.</p><div id="note"></div><form id="rf" novalidate><label>Parent's email<input type="email" id="rem" autocomplete="email" required value="${esc(email)}"></label><label>Recovery code<input type="text" id="rcode" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>New password<input type="password" id="np" autocomplete="new-password" minlength="8" required></label><label>Repeat it<input type="password" id="np2" autocomplete="new-password" minlength="8" required></label><button class="go" type="submit" id="rsub">Save password</button></form><p class="small">Lost the code too? The person who runs this website can reset your account (README: "Lost recovery code").</p></div></div>`;
+  $('#rf').onsubmit=async e=>{e.preventDefault();const em=$('#rem').value.trim(),c=$('#rcode').value.trim(),a=$('#np').value,b=$('#np2').value;if(!em||!c){$('#note').innerHTML=msg('Please fill in your email and recovery code.','err');return}if(a.length<8){$('#note').innerHTML=msg('Use at least 8 characters.','err');return}if(a!==b){$('#note').innerHTML=msg('They don\'t match.','err');return}const sb=$('#rsub');sb.disabled=true;const r=await Family.recover(em,c,a);if(r.error){$('#note').innerHTML=msg(esc(r.error.message),'err');sb.disabled=false;return}viewCode(r.data.recoveryCode,'Password saved!','Your old recovery code no longer works. Here is your new one.')}}
+
+/* ---------- recovery code ---------- */
+function viewCode(code,title,lead='If you ever forget your password, this code lets you choose a new one. It is shown only once.'){setNav('');app.innerHTML=`<div class="wrap" style="max-width:600px;padding:40px 18px"><div class="card"><h2>${esc(title)}</h2><p>${esc(lead)}</p><p style="font:700 clamp(24px,5vw,34px)/1.2 ui-monospace,Menlo,monospace;letter-spacing:2px;background:var(--sky2);border-radius:16px;padding:16px;text-align:center;user-select:all" id="rc">${esc(code)}</p><p><b>Write it down or save it in your password manager now.</b> Without your password and this code, the account can't be recovered.</p><div class="row"><button class="go alt" id="copy">Copy code</button><label style="flex-direction:row;display:flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="saved" style="width:24px;height:24px"> I've saved my code</label></div><div class="row" style="margin-top:14px"><button class="go" id="cont" disabled>Continue</button></div></div></div>`;
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select the code and copy it'}};
+  $('#saved').onchange=e=>{$('#cont').disabled=!e.target.checked};$('#cont').onclick=()=>boot()}
+
+/* ---------- who's playing ---------- */
+function stats(p){p=p||{};const m=p.m||{};let att=0,ok=0,last=0;for(const k in m){att+=m[k].att||0;ok+=m[k].ok||0;last=Math.max(last,m[k].last||0)}return{stars:p.stars||0,att,ok,last}}
+function viewPlayers(){setNav(`<button class="go alt" id="grown">Grown-ups</button>`);$('#grown').onclick=()=>openGate(viewDash);
+  app.innerHTML=`<div class="wrap" style="padding:26px 18px 60px"><h1 style="font-size:clamp(34px,5vw,50px)">Who's playing today?</h1>${KIDS.length?`<div class="players">${KIDS.map((k,i)=>{const s=stats(k.progress);return`<a class="player" href="${GAMES[k.game].path}?child=${encodeURIComponent(k.id)}"><div class="avatar" style="background:${COLORS[i%COLORS.length]}">${esc(k.name.trim()[0]||'?').toUpperCase()}</div><b>${esc(k.name)}</b><span class="game">${GAMES[k.game].name}</span><span class="small">★ ${s.stars} · played ${fdate(s.last)}</span></a>`}).join('')}</div>`:`<div class="card" style="margin:20px 0;max-width:640px"><h2>Let's add your players</h2><p>Create a profile for each child. Each one gets their own game, levels and saved progress.</p><button class="go" id="first">Add players</button></div>`}
+  <p class="small">Tap your name to start. Grown-ups can see progress and manage players with the Grown-ups button.</p></div>`;
+  const f=$('#first');if(f)f.onclick=()=>openGate(viewDash)}
+
+/* ---------- PIN gate ---------- */
+const dlg=$('#gate');$('#gclose').onclick=()=>dlg.close();
+function openGate(next){if(UNLOCKED){next();return}$('#gerr').textContent='';const F=$('#gform');
+  if(!PIN){$('#gmsg').textContent='Choose a 4-digit grown-ups PIN. Children will need it to open the dashboard or change settings, so keep it to yourself.';F.innerHTML=`<label>New PIN<input class="pin" type="password" inputmode="numeric" maxlength="4" id="p1" autocomplete="off"></label><label>Repeat PIN<input class="pin" type="password" inputmode="numeric" maxlength="4" id="p2" autocomplete="off"></label><button class="go" id="pset">Save PIN</button>`;
+    $('#pset').onclick=async()=>{const a=$('#p1').value,b=$('#p2').value;if(!/^\d{4}$/.test(a)){$('#gerr').textContent='Use exactly 4 digits.';return}if(a!==b){$('#gerr').textContent='The PINs don\'t match.';return}try{const h=Family.hashPin(a);await Family.setPinHash(h);PIN=h;UNLOCKED=true;dlg.close();next()}catch(e){$('#gerr').textContent=e.message}}}
+  else{$('#gmsg').textContent='Enter your 4-digit grown-ups PIN.';F.innerHTML=`<input class="pin" type="password" inputmode="numeric" maxlength="4" id="p1" autocomplete="off" aria-label="PIN"><div class="row" style="margin-top:12px"><button class="go" id="pok">Open</button><button class="go alt" id="pforgot">Forgot PIN?</button></div>`;
+    const ok=()=>{if(Family.hashPin($('#p1').value)===PIN){UNLOCKED=true;dlg.close();next()}else{$('#gerr').textContent='That PIN isn\'t right.';$('#p1').value=''}};$('#pok').onclick=ok;$('#p1').onkeydown=e=>{if(e.key==='Enter')ok()};
+    $('#pforgot').onclick=()=>{F.innerHTML=`<p>Enter your account password to clear the PIN.</p><label>Password<input type="password" id="apw" autocomplete="current-password"></label><button class="go" id="pclear">Clear PIN</button>`;$('#pclear').onclick=async()=>{const r=await Family.signIn(SESSION.user.email,$('#apw').value);if(r.error){$('#gerr').textContent='That password isn\'t right.';return}await Family.setPinHash('');PIN='';openGate(next)}}}
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}setTimeout(()=>{const i=$('#p1');if(i)i.focus()},60)}
+
+/* ---------- grown-ups dashboard ---------- */
+function kidPanel(k,i){const p=k.progress||{},W=WD[k.game]||{},m=p.m||{},s=stats(p);
+  const days=[];for(let d=13;d>=0;d--){const x=new Date();x.setDate(x.getDate()-d);const key=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');days.push({x,v:(p.days||{})[key]||{q:0,s:0}})}const top=Math.max(1,...days.map(d=>d.v.q));const active=days.filter(d=>d.v.q).length;
+  const rows=Object.keys(W).map(id=>({id,t:W[id][0],max:W[id][1],...(m[id]||{})})).sort((a,b)=>(b.last||0)-(a.last||0)||a.t.localeCompare(b.t));
+  const played=rows.filter(r=>r.att),strong=played.filter(r=>r.att>=5).sort((a,b)=>(b.ok/b.att)-(a.ok/a.att));
+  return`<section class="card kid"><div class="kidhead"><div class="avatar" style="background:${COLORS[i%COLORS.length]}">${esc(k.name.trim()[0]||'?').toUpperCase()}</div><h2>${esc(k.name)}</h2><span class="small">${GAMES[k.game].name}</span><a class="go alt" href="${GAMES[k.game].path}?child=${encodeURIComponent(k.id)}">Play as ${esc(k.name)}</a></div>
+  <div class="tiles"><div><b>${s.stars}</b><span>${s.stars===1?'star':'stars'} earned</span></div><div><b>${s.att}</b><span>${s.att===1?'question':'questions'} answered</span></div><div><b>${s.att?Math.round(s.ok/s.att*100)+'%':'–'}</b><span>answered correctly</span></div><div><b>${active}/14</b><span>days active recently</span></div><div><b>${fdate(s.last)}</b><span>last played</span></div></div>
+  ${strong.length>=2?`<p><b>Going strong:</b> ${strong.slice(0,3).map(r=>esc(r.t)).join(', ')}. ${strong.length>=4?`<b>Could use practice:</b> ${strong.slice(-2).reverse().map(r=>esc(r.t)).join(', ')}.`:''}</p>`:''}
+  <h3>Last 14 days</h3><div class="chart" aria-label="Questions answered per day">${days.map(d=>`<div class="col" title="${d.x.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}: ${d.v.q} answered, ${d.v.s} correct"><i style="height:${d.v.q/top*100}%"><u style="height:${d.v.q?d.v.s/d.v.q*100:0}%"></u></i><span>${d.x.toLocaleDateString(undefined,{weekday:'narrow'})}</span></div>`).join('')}</div><p class="small">Bar height: questions answered. Green: correct answers.</p>
+  <details${played.length?' open':''}><summary>Every world (${played.length} of ${rows.length} started)</summary><div class="scroll"><table><thead><tr><th>World</th><th>Stage</th><th>Stars</th><th>Correct</th><th>Last played</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.max>1&&r.lvl?TIER[r.max][r.lvl-1]:'–'}</td><td>${r.solved||0}</td><td>${r.att?`<div class="row" style="gap:6px;flex-wrap:nowrap"><div class="bar"><i style="width:${Math.round((r.ok||0)/r.att*100)}%"></i></div>${Math.round((r.ok||0)/r.att*100)}%</div>`:'–'}</td><td>${fdate(r.last)}</td></tr>`).join('')}</tbody></table></div></details>
+  <details><summary>Manage ${esc(k.name)}'s profile</summary><div class="row"><label style="flex:1;min-width:200px">Name<input type="text" maxlength="40" value="${esc(k.name)}" data-rn="${esc(k.id)}"></label><button class="go alt" data-save="${esc(k.id)}">Save name</button><button class="go danger" data-del="${esc(k.id)}">Delete profile</button></div><p class="small" data-out="${esc(k.id)}"></p></details></section>`}
+async function viewDash(){setNav(`<button class="go alt" id="back">Back to players</button>`);$('#back').onclick=()=>{UNLOCKED=false;viewPlayers()};
+  try{KIDS=await Family.children()}catch(e){}
+  app.innerHTML=`<div class="wrap dash"><div class="row" style="justify-content:space-between"><h1 style="font-size:clamp(32px,4.6vw,46px)">Family dashboard</h1><button class="go alt" id="refresh">Refresh</button></div>
+  ${KIDS.length?KIDS.map(kidPanel).join(''):msg('No players yet. Add one below.')}
+  <section class="card" style="margin-top:22px"><h2>Add a player</h2><form id="addf" class="row" style="align-items:end"><label style="flex:1;min-width:180px">Child's first name or nickname<input type="text" id="kn" maxlength="40" required></label><label style="flex:1;min-width:220px">Game<select id="kg"><option value="little">Dottie's Little Universe (ages 4 to 6)</option><option value="discovery">Dottie's Discovery Station (ages 6 to 9)</option></select></label><button class="go" type="submit">Add player</button></form><p class="small" id="addout"></p><p class="small">For privacy, use a first name or nickname only.</p></section>
+  <section class="card" style="margin-top:22px"><h2>Account</h2><p>Signed in as <b>${esc(SESSION.user.email)}</b>.</p><div class="row"><button class="go alt" id="cpin">Change PIN</button><button class="go alt" id="out">Sign out</button></div><p class="small">Progress saves automatically while your children play on any device signed in to this account. Each device remembers the sign-in, so children don't need your password.</p>
+  <details><summary>Get a new recovery code</summary><p class="small">Lost your recovery code? Enter your password to make a new one. The old code stops working.</p><div class="row" style="align-items:end"><label style="flex:1;min-width:200px">Password<input type="password" id="rcpw" autocomplete="current-password"></label><button class="go alt" id="rcnew">Make new code</button></div><p class="small" id="rcout"></p></details></section></div>`;
+  $('#rcnew').onclick=async()=>{const r=await Family.newRecoveryCode($('#rcpw').value);if(r.error){$('#rcout').textContent=r.error.message;return}viewCode(r.data.recoveryCode,'Your new recovery code','Your old recovery code no longer works. Keep this one somewhere safe.')};
+  $('#refresh').onclick=viewDash;$('#out').onclick=async()=>{await Family.signOut();UNLOCKED=false;boot()};$('#cpin').onclick=()=>{PIN='';UNLOCKED=false;openGate(viewDash)};
+  $('#addf').onsubmit=async e=>{e.preventDefault();const n=$('#kn').value.trim();if(!n){$('#addout').textContent='Please type a name.';return}try{await Family.addChild(n,$('#kg').value);viewDash()}catch(err){$('#addout').textContent=err.message}};
+  app.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{const id=b.dataset.save,inp=app.querySelector(`[data-rn="${CSS.escape(id)}"]`),out=app.querySelector(`[data-out="${CSS.escape(id)}"]`);const n=inp.value.trim();if(!n){out.textContent='Name can\'t be empty.';return}try{await Family.renameChild(id,n);out.textContent='Saved.';viewDash()}catch(err){out.textContent=err.message}});
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const id=b.dataset.del,out=app.querySelector(`[data-out="${CSS.escape(id)}"]`);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete forever';out.textContent='This erases this player\'s progress. It can\'t be undone.';return}try{await Family.deleteChild(id);viewDash()}catch(err){out.textContent=err.message}})}
+
+/* ---------- boot ---------- */
+async function boot(){if(!window.Family||!Family.ready){viewSetup();return}
+  try{SESSION=await Family.session(true)}catch(e){if(e.code==='setup'){viewSetup(e.message);return}app.innerHTML=`<div class="wrap" style="padding:30px 18px">${msg(esc(e.message),'err')}<button class="go" id="retry">Try again</button></div>`;$('#retry').onclick=boot;return}
+  if(!SESSION){viewAuth('in');return}
+  try{KIDS=await Family.children()}catch(e){if(e.code==='signed_out'){viewAuth('in');return}app.innerHTML=`<div class="wrap" style="padding:30px 18px">${msg('Could not load your players. Details: '+esc(e.message),'err')}<button class="go" id="retry">Try again</button></div>`;$('#retry').onclick=boot;return}
+  PIN=await Family.pinHash();viewPlayers()}
+boot();
+}
+</script>
+</body>
+</html>
